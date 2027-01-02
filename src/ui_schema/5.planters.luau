@@ -138,7 +138,7 @@ return UI.Tab("Planters", "rbxassetid://10747362748", {
 	),
 
 	UI.Folder("Monthly Rewards", {
-		UI.Label("This is not done yet"),
+		UI.Label("Grows one planter at a time fully in the field that gives the bonus"),
 		UI.Switch("Auto Monthly Rewards", "planters_rewards_enabled", false),
 		UI.Switch("Farm Swirled Wax", "planters_rewards_swirled", false),
 		UI.Dropdown("Swirled Wax Planters", "planters_rewards_swirled_p", WaxPlanters, nil, {
@@ -150,8 +150,9 @@ return UI.Tab("Planters", "rbxassetid://10747362748", {
 			Planter = true,
 			Multiple = true,
 		}),
-		UI.Button("Configure Rewards", "planters_rewards_open"),
-		UI.Button("Print Timers", "planters_rewards_print_timers"),
+		UI.Switch("Farm Field Chains", "planters_rewards_chains", false, {
+			Tooltip = "Glue, Oil, Enzymes, Neonberries, Extracts and Super Smoothies for harvests in certain fields in a row",
+		}),
 	}, { Right = true, Enabled_D = true }),
 
 	manual_planter(1),

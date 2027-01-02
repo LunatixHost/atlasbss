@@ -11,6 +11,7 @@ const PlantersState = Planters.State
 
 const Harvesting = require("@s/features/planters/harvest")
 const Planting = require("@s/features/planters/plant")
+const Rewards = require("@s/features/planters/rewards")
 
 const NectarFields = require("@s/utils/constants/planters/nectar_fields")
 const Nectars = require("@s/utils/constants/planters/nectars")
@@ -104,6 +105,12 @@ const function find_best(): (Types.PlanterTypeName?, string?, string?)
 	end)
 
 	const available = Planters.GetAvailable(StateConfig.planters_nectar_allowed_planters)
+	const reserved = Rewards.Reserved()
+	for name, data in available do
+		if reserved[data.DisplayName] then
+			available[name] = nil
+		end
+	end
 
 	for _, nectar in wanted do
 		const name = nectar.Name

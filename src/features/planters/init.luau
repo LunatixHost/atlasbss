@@ -3,6 +3,7 @@ const State = require("@s/state")
 const NectarFields = require("@s/utils/constants/planters/nectar_fields")
 
 const Services = require("@s/services")
+const RewardsCore = require("@s/features/planters/rewards_core")
 const Player = Services.LocalPlayer
 const HttpService = Services.HttpService
 
@@ -18,11 +19,13 @@ export type PlantersState = {
 	CycleStarted: number?,
 	LastFields: { [string]: string? },
 	QuestFields: { [string]: string? },
+	Rewards: RewardsCore.Saved,
 }
 
 const PlantersState: PlantersState = {
 	LastFields = {},
 	QuestFields = {},
+	Rewards = { Done = {}, Progress = {}, Growing = nil },
 }
 
 const RetryAt: { [string | number]: number? } = {}
@@ -48,6 +51,21 @@ if isfile(SAVE_PATH) then
 				if type(key) == "string" and type(field) == "string" then
 					PlantersState.LastFields[key] = field
 				end
+			end
+		end
+
+		const rewards = content.Rewards
+		if type(rewards) == "table" then
+			for _, part in { "Done", "Progress" } do
+				for id, value in if type(rewards[part]) == "table" then rewards[part] else {} do
+					if type(id) == "string" and type(value) == "number" then
+						(PlantersState.Rewards :: any)[part][id] = value
+					end
+				end
+			end
+			const growing = rewards.Growing
+			if type(growing) == "table" and type(growing.Id) == "string" and type(growing.Field) == "string" then
+				PlantersState.Rewards.Growing = { Id = growing.Id, Field = growing.Field }
 			end
 		end
 
